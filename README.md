@@ -1,17 +1,23 @@
-# Automating backups with Notion's API
+# Back up Notion with Python and the Notion API
 
-## Getting started
+`notionbackup.py` exports a Notion page, its subpages and its database rows to a dated JSON file in `~/notion-exports`.
 
-```python
-pip3 install -r requirements.txt
-```
+It needs Python 3.9 or later and nothing else: there are no packages to install.
 
-Before running the script, make sure to add your integration token.
+## Run it
 
-To run the script:
+1. Create a Notion connection with the **Read content** capability and copy its API token.
+2. Add the connection to the page you want to back up, and copy the page ID.
+3. Run the script:
 
-```python
-python3 backup.py
-```
+   ```bash
+   python3 notionbackup.py
+   ```
 
-You can read more about this on [Notion Backups's blog](https://notionbackups.com/guides/automated-notion-backup-api)
+   It asks for the page ID and token. To run it without prompts, for example from cron, set `NOTION_PAGE_ID` and `NOTION_TOKEN` instead.
+
+The full walkthrough covers creating the connection, checking the backup, recovering text and scheduling backups with cron: [How to back up Notion with Python and the Notion API](https://notionbackups.com/guides/automated-notion-backup-api).
+
+## What it doesn't do
+
+This is an introduction to backing up Notion, not a complete backup. It saves text and properties, not attachments, and it doesn't restore anything. For scheduled backups that include files and can be restored, see [Notion Backups](https://notionbackups.com).
